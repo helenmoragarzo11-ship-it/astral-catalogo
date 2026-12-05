@@ -1,0 +1,137 @@
+{
+ "diciembre": [
+  {
+   "id": "dic-01",
+   "nombre": "Madrugar",
+   "oscuro": false
+  },
+  {
+   "id": "dic-02",
+   "nombre": "La máquina",
+   "oscuro": false
+  },
+  {
+   "id": "dic-03",
+   "nombre": "Vocabulario",
+   "oscuro": false
+  },
+  {
+   "id": "dic-04",
+   "nombre": "El trago",
+   "oscuro": false
+  },
+  {
+   "id": "dic-05",
+   "nombre": "Merry",
+   "oscuro": false
+  },
+  {
+   "id": "dic-06",
+   "nombre": "El juguito",
+   "oscuro": false
+  },
+  {
+   "id": "dic-07",
+   "nombre": "Bocadillo",
+   "oscuro": false
+  },
+  {
+   "id": "dic-08",
+   "nombre": "Garrapata",
+   "oscuro": false
+  },
+  {
+   "id": "dic-09",
+   "nombre": "El chiste",
+   "oscuro": false
+  },
+  {
+   "id": "dic-10",
+   "nombre": "El bus",
+   "oscuro": false
+  },
+  {
+   "id": "dic-11",
+   "nombre": "Fiscalía",
+   "oscuro": false
+  },
+  {
+   "id": "dic-12",
+   "nombre": "Talco",
+   "oscuro": false
+  },
+  {
+   "id": "dic-13",
+   "nombre": "Santa Lucía",
+   "oscuro": false
+  },
+  {
+   "id": "dic-14",
+   "nombre": "El piojo",
+   "oscuro": false
+  },
+  {
+   "id": "dic-15",
+   "nombre": "El ritmo",
+   "oscuro": false
+  }
+ ],
+ "bunuelos": [
+  {
+   "id": "bunuelo-fruta",
+   "nombre": "Mi fruta favorita",
+   "oscuro": false
+  },
+  {
+   "id": "bunuelo-natilla",
+   "nombre": "Natilla, buñuelo y usted",
+   "oscuro": false
+  }
+ ],
+ "grinch": [
+  {
+   "id": "grinch-ocupado",
+   "nombre": "Estoy ocupado",
+   "oscuro": true
+  },
+  {
+   "id": "grinch-dia",
+   "nombre": "Mi día",
+   "oscuro": true
+  }
+ ],
+ "insignias": [
+  {
+   "id": "ins-oveja",
+   "nombre": "Oveja arisca",
+   "oscuro": true
+  },
+  {
+   "id": "ins-angel",
+   "nombre": "Un ángel",
+   "oscuro": false
+  },
+  {
+   "id": "ins-guaro",
+   "nombre": "Aguardiente",
+   "oscuro": true
+  },
+  {
+   "id": "ins-nino",
+   "nombre": "Niño Dios",
+   "oscuro": false
+  }
+ ],
+ "parejas": [
+  {
+   "id": "par-oveja",
+   "nombre": "Yo, la oveja arisca",
+   "oscuro": false
+  },
+  {
+   "id": "par-cordero",
+   "nombre": "Yo, el cordero manso",
+   "oscuro": false
+  }
+ ]
+}
