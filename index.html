@@ -216,6 +216,23 @@ footer a{color:var(--lima);font-weight:700}
 @media(max-width:800px){.m-card{grid-template-columns:1fr}.m-img img{max-height:52vh}.m-info{padding:22px 20px 24px}}
 .rev{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rev.v{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.cinta .pista,.sello svg,.wa-float:before{animation:none}.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* guía de tallas */
+.tallas{background:var(--crema)}
+.tallas h2{font-size:clamp(32px,5.4vw,58px);font-weight:900;margin:8px 0 10px}
+.tallas .lead{color:var(--gris);font-size:17px;max-width:620px;margin:0 0 30px}
+.t-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.t-card{background:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 1px 0 rgba(0,0,0,.05);border-top:6px solid var(--morado)}
+.t-card h3{font-size:22px;font-weight:900}.t-card .h{font-size:13px;color:var(--gris);font-weight:600;margin:4px 0 14px}
+.t-card table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.t-card th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);font-weight:800;text-align:right;padding:0 0 8px}
+.t-card th:first-child,.t-card td:first-child{text-align:left}
+.t-card td{padding:9px 0;border-top:1px solid #eee6d8;font-weight:700;text-align:right;white-space:nowrap}
+.t-card td:first-child b{display:inline-grid;place-items:center;min-width:40px;height:30px;padding:0 8px;border-radius:9px;background:var(--noche);color:var(--lima);font-weight:900;font-size:13px}
+.t-tip{display:flex;gap:16px;align-items:center;margin-top:22px;background:var(--morado);color:#fff;border-radius:22px;padding:20px 24px}
+.t-tip svg{flex:none;width:42px;height:42px}.t-tip p{margin:0;font-weight:600}.t-tip b{color:var(--lima)}
+@media(max-width:1000px){.t-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.t-grid{grid-template-columns:1fr}.t-tip{align-items:flex-start}}
 </style></head><body>
 
 <div class="cinta" aria-hidden="true"><div class="pista" id="pista"></div></div>
@@ -273,6 +290,13 @@ footer a{color:var(--lima);font-weight:700}
   <div class="centro"><a class="cta grande wa" href="#">Quiero el mío ✦</a></div>
 </div></section>
 
+<section class="tallas" id="tallas"><div class="wrap">
+  <div class="eyebrow">Encuentra tu talla</div><h2>Guía de <span class="script" style="color:var(--morado)">tallas</span></h2>
+  <p class="lead">Ancho de pecho (de axila a axila) y largo (del hombro al borde), con la camiseta extendida. Las medidas pueden variar 1-2 cm.</p>
+  <div class="t-grid"><div class="t-card"><h3>Unisex</h3><div class="h">Horma recta, para todos</div><table><thead><tr><th>Talla</th><th>Pecho</th><th>Largo</th></tr></thead><tbody><tr><td><b>S</b></td><td>47 cm</td><td>67 cm</td></tr><tr><td><b>M</b></td><td>50 cm</td><td>69 cm</td></tr><tr><td><b>L</b></td><td>53 cm</td><td>71 cm</td></tr><tr><td><b>XL</b></td><td>56 cm</td><td>73 cm</td></tr></tbody></table></div><div class="t-card"><h3>Hombre</h3><div class="h">Horma clásica</div><table><thead><tr><th>Talla</th><th>Pecho</th><th>Largo</th></tr></thead><tbody><tr><td><b>S</b></td><td>48 cm</td><td>68 cm</td></tr><tr><td><b>M</b></td><td>51 cm</td><td>70 cm</td></tr><tr><td><b>L</b></td><td>54 cm</td><td>72 cm</td></tr><tr><td><b>XL</b></td><td>57 cm</td><td>74 cm</td></tr><tr><td><b>XXL</b></td><td>60 cm</td><td>76 cm</td></tr></tbody></table></div><div class="t-card"><h3>Dama</h3><div class="h">Horma entallada</div><table><thead><tr><th>Talla</th><th>Pecho</th><th>Largo</th></tr></thead><tbody><tr><td><b>S</b></td><td>42 cm</td><td>60 cm</td></tr><tr><td><b>M</b></td><td>45 cm</td><td>62 cm</td></tr><tr><td><b>L</b></td><td>48 cm</td><td>64 cm</td></tr><tr><td><b>XL</b></td><td>51 cm</td><td>66 cm</td></tr><tr><td><b>XXL</b></td><td>54 cm</td><td>68 cm</td></tr></tbody></table></div><div class="t-card"><h3>Oversize</h3><div class="h">Más ancha y suelta</div><table><thead><tr><th>Talla</th><th>Pecho</th><th>Largo</th></tr></thead><tbody><tr><td><b>S</b></td><td>54 cm</td><td>70 cm</td></tr><tr><td><b>M</b></td><td>57 cm</td><td>72 cm</td></tr><tr><td><b>L</b></td><td>60 cm</td><td>74 cm</td></tr><tr><td><b>XL</b></td><td>63 cm</td><td>76 cm</td></tr></tbody></table></div></div>
+  <div class="t-tip"><svg viewBox="0 0 24 24" fill="none" stroke="#C6F432" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8h20v8H2zM6 8v3M10 8v4M14 8v3M18 8v4"/></svg><p><b>Tip:</b> mide una camiseta tuya que te quede bien y compárala con la tabla. En la oversize, si te gusta menos ancha, pide una talla menos. ¿Dudas? Escríbenos y te ayudamos a escoger.</p></div>
+</div></section>
+
 <section class="perso" id="personalizado"><div class="wrap">
   <div><div class="eyebrow">Hecho a tu medida</div><h2>¿Lo quieres todavía más tuyo?</h2>
   <p class="lead">Si tienes otra idea, la hacemos. Mándanos la frase, el dibujo o una foto de referencia y te mostramos el diseño antes de estampar.</p>
@@ -325,7 +349,7 @@ $('#cta-final').textContent='Pedir por WhatsApp · '+MARCA.telefono;
 /* cinta + menú + prueba */
 const cinta=[nuevos.length?`Nuevo: ${nuevos.length} diseños de Navidad`:'Diseños propios','Hecho en '+MARCA.ciudad,'Estampado DTF','Tu talla · tu color','Bodies para bebé','Pedidos por WhatsApp'];
 $('#pista').innerHTML=[...cinta,...cinta,...cinta,...cinta].map(t=>`<span>${esc(t)}</span>`).join('');
-$('#menu').innerHTML=cats.map(c=>`<a href="#sec-${c.id}" data-ir="${c.id}">${esc(c.titulo)}</a>`).join('')+`<a href="#personalizado">Personalizado</a><a class="cta wa" href="#">Pedir</a>`;
+$('#menu').innerHTML=cats.map(c=>`<a href="#sec-${c.id}" data-ir="${c.id}">${esc(c.titulo)}</a>`).join('')+`<a href="#tallas">Tallas</a><a href="#personalizado">Personalizado</a><a class="cta wa" href="#">Pedir</a>`;
 $('#menu .wa').href=wa(`${MARCA.saludo} quiero hacer un pedido`);$('#menu .wa').target='_blank';
 $('#prueba').innerHTML=`<div><b>${total}</b>diseños listos para ti</div><div><b>DTF</b>colores vivos que duran</div><div><b>100%</b>diseño propio</div><div><b>Tu talla</b>niño a XL, el color que quieras</div>`;
 
