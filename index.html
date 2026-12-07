@@ -135,6 +135,7 @@ section{padding:70px 0}
 @media(hover:hover){.foto:hover .ver{opacity:1;transform:none}}
 .info{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .info h3{font-size:15px;font-weight:900;line-height:1.15}
+.est{display:block;margin-top:4px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--morado)}
 .precio{color:var(--morado);font-weight:900;font-size:16px;white-space:nowrap}
 .nota{margin:-4px 0 0;font-size:13px;color:var(--gris)}
 .quiero{display:flex;align-items:center;justify-content:space-between;background:var(--noche);color:#fff;text-decoration:none;font-weight:900;font-size:13px;letter-spacing:.07em;text-transform:uppercase;padding:13px 16px;border-radius:12px;transition:background .15s,color .15s}
@@ -263,7 +264,7 @@ footer a{color:var(--lima);font-weight:700}
 <div class="prueba"><div class="wrap" id="prueba"></div></div>
 
 <section class="top" id="top" style="display:none"><div class="wrap">
-  <div class="cab"><div><div class="eyebrow">Los favoritos de todos</div><h2>Los más <span class="script" style="color:var(--morado)">vendidos</span></h2><p>Los que más nos piden. Ella la oveja arisca, él el cordero manso: sueltos o en combo de pareja.</p></div>
+  <div class="cab"><div><div class="eyebrow">Los favoritos de todos</div><h2>Los más <span class="script" style="color:var(--morado)">vendidos</span></h2><p>Los que más nos piden. Ella la oveja arisca, él el cordero manso, en dos estilos. Sueltos o en combo de pareja.</p></div>
   <a class="cta oscuro wa" data-msg="Hola Astral ✦ quiero el combo de pareja «oveja arisca y cordero manso»" href="#">Pedir el combo ✦</a></div>
   <div class="grid" id="top-grid"></div>
 </div></section>
@@ -346,7 +347,7 @@ const prods=PRODUCTOS.filter(p=>catById[p.cat]).map((p,i)=>({...p,_i:i}))
   .sort((a,b)=>(a.cat===b.cat?(!!b.nuevo-!!a.nuevo)||a._i-b._i:0));
 const porId=Object.fromEntries(prods.map(p=>[p.id,p]));
 const esBebe=p=>catById[p.cat].tipo==='bebe';
-const tops=prods.filter(p=>p.top).sort((a,b)=>(!!b.combo-!!a.combo)), nuevos=prods.filter(p=>p.nuevo), total=prods.filter(p=>!p.combo).length;
+const tops=prods.filter(p=>p.top), nuevos=prods.filter(p=>p.nuevo), total=prods.filter(p=>!p.combo).length;
 
 /* WhatsApp en todos los botones con clase .wa */
 document.querySelectorAll('a.wa').forEach(a=>{a.href=wa(a.dataset.msg||`${MARCA.saludo} quiero hacer un pedido`);a.target='_blank';a.rel='noopener'});
@@ -369,7 +370,7 @@ function tarjeta(p){
    ${p.plano?`<img class="b" src="${p.plano}" alt="" loading="lazy">`:''}
    ${p.nuevo?'<span class="tag">NUEVO</span>':(p.top&&!p.combo?'<span class="tag t3">MÁS VENDIDO</span>':'')}${p.combo?'<span class="tag t2">COMBO</span>':''}<span class="ver">Ver grande</span>
   </button>
-  <div class="info"><h3>${esc(p.nombre)}</h3>${p.precio?`<b class="precio">${esc(p.precio)}</b>`:''}</div>
+  <div class="info"><h3>${esc(p.nombre)}${p.estilo?`<small class="est">${esc(p.estilo)}</small>`:''}</h3>${p.precio?`<b class="precio">${esc(p.precio)}</b>`:''}</div>
   ${p.nota?`<p class="nota">${esc(p.nota)}</p>`:''}
   <a class="quiero" href="${wa(q)}" target="_blank" rel="noopener">Lo quiero <span>→</span></a></article>`}
 

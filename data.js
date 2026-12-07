@@ -30,7 +30,7 @@ const MARCA = {
 };
 
 /* Las 3 prendas que rotan en la portada (ids de diseños). Si no existen, usa los primeros "nuevo". */
-const HERO = ['par-juntos', 'nv-02', 'nv-05'];
+const HERO = ['par2-juntos', 'nv-02', 'nv-05'];
 
 /* Tallas y colores que se ofrecen al pedir (salen en la ventana de cada diseño) */
 const TALLAS = ['Niño', 'S', 'M', 'L', 'XL'];
@@ -62,7 +62,7 @@ const COMBOS_BEBE = [
    precio    : texto opcional que se ve en el título, ej. 'Desde $49.000'
 */
 const CATEGORIAS = [
-  { id: 'parejas',   titulo: 'Parejas',           lema: 'Ella la oveja arisca, él el cordero manso.',              portada: 'par-juntos' },
+  { id: 'parejas',   titulo: 'Parejas',           lema: 'Ella la oveja arisca, él el cordero manso. Dos estilos para escoger.',              portada: 'par2-juntos' },
   { id: 'frases',    titulo: 'Frases',            lema: 'Humor colombiano para novenas, trasnochadas y guayabos.', portada: 'nv-01' },
   { id: 'mesa',      titulo: 'La mesa navideña',  lema: 'Buñuelo, natilla, tamal y guaro: la novena completa.',    portada: 'nv-07' },
   { id: 'insignias', titulo: 'Insignias',         lema: 'Personajes con estilo vintage que se roban la mirada.',   portada: 'nv-05' },
@@ -74,6 +74,7 @@ const CATEGORIAS = [
    P(id, nombre, seccion, opciones)
    opciones: nuevo:true · precio:'$..' · oscuro:true (el diseño solo se ve sobre fondo oscuro)
              top:true (sale arriba en «Los más vendidos»)
+             estilo:'Texto chico bajo el nombre' (para separar estilos)
              combo:true (tarjeta ancha de combo) · img/grande/plano para rutas distintas
 */
 const P = (id, nombre, cat, o = {}) => ({
@@ -121,10 +122,15 @@ const PRODUCTOS = [
   P('ins-guaro', 'Aguardiente', 'insignias', { oscuro: true }),
   P('ins-nino', 'Niño Dios', 'insignias'),
 
-  /* ===== PAREJAS ===== */
-  P('par-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, top: true, precio: '$110.000' }),
-  P('par-oveja', 'Yo, la oveja arisca', 'parejas', { top: true }),
-  P('par-cordero', 'Yo, el cordero manso', 'parejas', { top: true }),
+  /* ===== PAREJAS =====
+     Dos estilos: «Con actitud» (letras gruesas y holly) y «Tierno» (kawaii).
+     El campo estilo sale como etiqueta en la tarjeta. */
+  P('par2-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, top: true, precio: '$110.000', estilo: 'Estilo con actitud' }),
+  P('par2-oveja', 'Yo, la oveja arisca', 'parejas', { top: true, estilo: 'Estilo con actitud' }),
+  P('par2-cordero', 'Yo, el cordero manso', 'parejas', { top: true, estilo: 'Estilo con actitud' }),
+  P('par-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, top: true, precio: '$110.000', estilo: 'Estilo tierno' }),
+  P('par-oveja', 'Yo, la oveja arisca', 'parejas', { top: true, estilo: 'Estilo tierno' }),
+  P('par-cordero', 'Yo, el cordero manso', 'parejas', { top: true, estilo: 'Estilo tierno' }),
 
   /* ===== GRINCH ===== */
   P('grinch-ocupado', 'Estoy ocupado', 'grinch', { oscuro: true }),
