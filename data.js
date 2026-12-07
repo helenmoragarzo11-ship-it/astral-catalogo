@@ -30,7 +30,7 @@ const MARCA = {
 };
 
 /* Las 3 prendas que rotan en la portada (ids de diseños). Si no existen, usa los primeros "nuevo". */
-const HERO = ['nv-05', 'nv-02', 'nv-07'];
+const HERO = ['par-juntos', 'nv-02', 'nv-05'];
 
 /* Tallas y colores que se ofrecen al pedir (salen en la ventana de cada diseño) */
 const TALLAS = ['Niño', 'S', 'M', 'L', 'XL'];
@@ -62,10 +62,10 @@ const COMBOS_BEBE = [
    precio    : texto opcional que se ve en el título, ej. 'Desde $49.000'
 */
 const CATEGORIAS = [
+  { id: 'parejas',   titulo: 'Parejas',           lema: 'Ella la oveja arisca, él el cordero manso.',              portada: 'par-juntos' },
   { id: 'frases',    titulo: 'Frases',            lema: 'Humor colombiano para novenas, trasnochadas y guayabos.', portada: 'nv-01' },
   { id: 'mesa',      titulo: 'La mesa navideña',  lema: 'Buñuelo, natilla, tamal y guaro: la novena completa.',    portada: 'nv-07' },
   { id: 'insignias', titulo: 'Insignias',         lema: 'Personajes con estilo vintage que se roban la mirada.',   portada: 'nv-05' },
-  { id: 'parejas',   titulo: 'Parejas',           lema: 'Ella la oveja arisca, él el cordero manso.',              portada: 'par-juntos' },
   { id: 'grinch',    titulo: 'Grinch',            lema: 'Para los que prefieren que los dejen en paz.',            portada: 'grinch-ocupado' },
   { id: 'bebes',     titulo: 'Bebés',             lema: 'Su primera Navidad, con su nombre. Bodies suavecitos.',   portada: 'estilo-1', tipo: 'bebe' },
 ];
@@ -73,6 +73,7 @@ const CATEGORIAS = [
 /* ---------- DISEÑOS ----------
    P(id, nombre, seccion, opciones)
    opciones: nuevo:true · precio:'$..' · oscuro:true (el diseño solo se ve sobre fondo oscuro)
+             top:true (sale arriba en «Los más vendidos»)
              combo:true (tarjeta ancha de combo) · img/grande/plano para rutas distintas
 */
 const P = (id, nombre, cat, o = {}) => ({
@@ -121,9 +122,9 @@ const PRODUCTOS = [
   P('ins-nino', 'Niño Dios', 'insignias'),
 
   /* ===== PAREJAS ===== */
-  P('par-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, precio: '$110.000' }),
-  P('par-oveja', 'Yo, la oveja arisca', 'parejas'),
-  P('par-cordero', 'Yo, el cordero manso', 'parejas'),
+  P('par-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, top: true, precio: '$110.000' }),
+  P('par-oveja', 'Yo, la oveja arisca', 'parejas', { top: true }),
+  P('par-cordero', 'Yo, el cordero manso', 'parejas', { top: true }),
 
   /* ===== GRINCH ===== */
   P('grinch-ocupado', 'Estoy ocupado', 'grinch', { oscuro: true }),

@@ -129,7 +129,8 @@ section{padding:70px 0}
 @media(hover:hover){.foto:hover .b{opacity:1}}
 .foto.bebe .a{object-fit:contain;padding:9%}
 .tag{position:absolute;left:10px;top:10px;z-index:2;background:var(--lima);color:var(--noche);font-weight:900;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:999px}
-.tag.t2{background:var(--morado);color:#fff}
+.tag.t2,.tag.t3{background:var(--morado);color:#fff}
+.top{background:var(--crema);padding-top:64px;padding-bottom:20px}
 .ver{position:absolute;right:10px;bottom:10px;z-index:2;background:#fff;color:var(--noche);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
 @media(hover:hover){.foto:hover .ver{opacity:1;transform:none}}
 .info{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -261,6 +262,12 @@ footer a{color:var(--lima);font-weight:700}
 
 <div class="prueba"><div class="wrap" id="prueba"></div></div>
 
+<section class="top" id="top" style="display:none"><div class="wrap">
+  <div class="cab"><div><div class="eyebrow">Los favoritos de todos</div><h2>Los más <span class="script" style="color:var(--morado)">vendidos</span></h2><p>Los que más nos piden. Ella la oveja arisca, él el cordero manso: sueltos o en combo de pareja.</p></div>
+  <a class="cta oscuro wa" data-msg="Hola Astral ✦ quiero el combo de pareja «oveja arisca y cordero manso»" href="#">Pedir el combo ✦</a></div>
+  <div class="grid" id="top-grid"></div>
+</div></section>
+
 <section id="secciones"><div class="wrap">
   <div class="cab"><div><div class="eyebrow">Escoge tu estilo</div><h2>¿Qué estás buscando?</h2></div></div>
   <div class="tiles" id="tiles"></div>
@@ -339,7 +346,7 @@ const prods=PRODUCTOS.filter(p=>catById[p.cat]).map((p,i)=>({...p,_i:i}))
   .sort((a,b)=>(a.cat===b.cat?(!!b.nuevo-!!a.nuevo)||a._i-b._i:0));
 const porId=Object.fromEntries(prods.map(p=>[p.id,p]));
 const esBebe=p=>catById[p.cat].tipo==='bebe';
-const nuevos=prods.filter(p=>p.nuevo), total=prods.filter(p=>!p.combo).length;
+const tops=prods.filter(p=>p.top).sort((a,b)=>(!!b.combo-!!a.combo)), nuevos=prods.filter(p=>p.nuevo), total=prods.filter(p=>!p.combo).length;
 
 /* WhatsApp en todos los botones con clase .wa */
 document.querySelectorAll('a.wa').forEach(a=>{a.href=wa(a.dataset.msg||`${MARCA.saludo} quiero hacer un pedido`);a.target='_blank';a.rel='noopener'});
@@ -347,7 +354,7 @@ $('#f-ciudad').textContent=MARCA.ciudad;$('#f-ig').textContent='@'+MARCA.instagr
 $('#cta-final').textContent='Pedir por WhatsApp · '+MARCA.telefono;
 
 /* cinta + menú + prueba */
-const cinta=[nuevos.length?`Nuevo: ${nuevos.length} diseños de Navidad`:'Diseños propios','Hecho en '+MARCA.ciudad,'Estampado DTF','Tu talla · tu color','Bodies para bebé','Pedidos por WhatsApp'];
+const cinta=[tops.length?'Más vendidos: pareja oveja y cordero':'Diseños propios',nuevos.length?`Nuevo: ${nuevos.length} diseños de Navidad`:'Diseños propios','Hecho en '+MARCA.ciudad,'Estampado DTF','Tu talla · tu color','Bodies para bebé','Pedidos por WhatsApp'];
 $('#pista').innerHTML=[...cinta,...cinta,...cinta,...cinta].map(t=>`<span>${esc(t)}</span>`).join('');
 $('#menu').innerHTML=cats.map(c=>`<a href="#sec-${c.id}" data-ir="${c.id}">${esc(c.titulo)}</a>`).join('')+`<a href="#tallas">Tallas</a><a href="#personalizado">Personalizado</a><a class="cta wa" href="#">Pedir</a>`;
 $('#menu .wa').href=wa(`${MARCA.saludo} quiero hacer un pedido`);$('#menu .wa').target='_blank';
@@ -360,11 +367,14 @@ function tarjeta(p){
   <button type="button" class="foto${p.oscuro?' osc':''}${b?' bebe':''}" data-abrir="${p.id}" aria-label="Ver ${esc(p.nombre)}">
    <img class="a" src="${p.img}" alt="${b?'Body':'Camiseta'} ${esc(p.nombre)}" loading="lazy">
    ${p.plano?`<img class="b" src="${p.plano}" alt="" loading="lazy">`:''}
-   ${p.nuevo?'<span class="tag">NUEVO</span>':''}${p.combo?'<span class="tag t2">COMBO</span>':''}<span class="ver">Ver grande</span>
+   ${p.nuevo?'<span class="tag">NUEVO</span>':(p.top&&!p.combo?'<span class="tag t3">MÁS VENDIDO</span>':'')}${p.combo?'<span class="tag t2">COMBO</span>':''}<span class="ver">Ver grande</span>
   </button>
   <div class="info"><h3>${esc(p.nombre)}</h3>${p.precio?`<b class="precio">${esc(p.precio)}</b>`:''}</div>
   ${p.nota?`<p class="nota">${esc(p.nota)}</p>`:''}
   <a class="quiero" href="${wa(q)}" target="_blank" rel="noopener">Lo quiero <span>→</span></a></article>`}
+
+/* más vendidos */
+if(tops.length){$('#top').style.display='';$('#top-grid').innerHTML=tops.map(tarjeta).join('')}
 
 /* tiles de sección */
 $('#tiles').innerHTML=cats.map(c=>{const l=prods.filter(p=>p.cat===c.id);if(!l.length)return'';const por=porId[c.portada]||l[0];
