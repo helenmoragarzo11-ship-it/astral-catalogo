@@ -30,7 +30,7 @@ const MARCA = {
 };
 
 /* Las 3 prendas que rotan en la portada (ids de diseños). Si no existen, usa los primeros "nuevo". */
-const HERO = ['par2-juntos', 'nv-02', 'nv-05'];
+const HERO = ['par2n-juntos', 'nv-02', 'nv-05'];
 
 /* Tallas y colores que se ofrecen al pedir (salen en la ventana de cada diseño) */
 const TALLAS = ['Niño', 'S', 'M', 'L', 'XL'];
@@ -62,9 +62,10 @@ const COMBOS_BEBE = [
    precio    : texto opcional que se ve en el título, ej. 'Desde $49.000'
 */
 const CATEGORIAS = [
-  { id: 'parejas',   titulo: 'Parejas',           lema: 'Ella la oveja arisca, él el cordero manso. Dos estilos para escoger.',              portada: 'par2-juntos' },
+  { id: 'parejas',   titulo: 'Parejas',           lema: 'Ella la oveja arisca, él el cordero manso. Dos estilos para escoger.',              portada: 'par2n-juntos' },
   { id: 'frases',    titulo: 'Frases',            lema: 'Humor colombiano para novenas, trasnochadas y guayabos.', portada: 'nv-01' },
   { id: 'mesa',      titulo: 'La mesa navideña',  lema: 'Buñuelo, natilla, tamal y guaro: la novena completa.',    portada: 'nv-07' },
+  { id: 'colombia',  titulo: 'Colombia',          lema: 'Diciembre a lo colombiano: chivas, sombrero vueltiao y mucho sabor.', portada: 'christmas-in-colombia' },
   { id: 'insignias', titulo: 'Insignias',         lema: 'Personajes con estilo vintage que se roban la mirada.',   portada: 'nv-05' },
   { id: 'grinch',    titulo: 'Grinch',            lema: 'Para los que prefieren que los dejen en paz.',            portada: 'grinch-ocupado' },
   { id: 'bebes',     titulo: 'Bebés',             lema: 'Su primera Navidad, con su nombre. Bodies suavecitos.',   portada: 'estilo-1', tipo: 'bebe' },
@@ -125,12 +126,9 @@ const PRODUCTOS = [
   /* ===== PAREJAS =====
      Dos estilos: «Con actitud» (letras gruesas y holly) y «Tierno» (kawaii).
      El campo estilo sale como etiqueta en la tarjeta. */
-  P('par2-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, top: true, precio: '$110.000', estilo: 'Estilo con actitud' }),
-  P('par2-oveja', 'Yo, la oveja arisca', 'parejas', { top: true, estilo: 'Estilo con actitud' }),
-  P('par2-cordero', 'Yo, el cordero manso', 'parejas', { top: true, estilo: 'Estilo con actitud' }),
-  P('par2n-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, precio: '$110.000', oscuro: true, estilo: 'Con actitud · camiseta negra' }),
-  P('par2n-oveja', 'Yo, la oveja arisca', 'parejas', { oscuro: true, estilo: 'Con actitud · camiseta negra' }),
-  P('par2n-cordero', 'Yo, el cordero manso', 'parejas', { oscuro: true, estilo: 'Con actitud · camiseta negra' }),
+  P('par2n-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, top: true, precio: '$110.000', oscuro: true, estilo: 'Estilo con actitud' }),
+  P('par2n-oveja', 'Yo, la oveja arisca', 'parejas', { top: true, oscuro: true, estilo: 'Estilo con actitud' }),
+  P('par2n-cordero', 'Yo, el cordero manso', 'parejas', { top: true, oscuro: true, estilo: 'Estilo con actitud' }),
   P('par-juntos', 'Combo pareja: oveja y cordero', 'parejas', { combo: true, top: true, precio: '$110.000', estilo: 'Estilo tierno' }),
   P('par-oveja', 'Yo, la oveja arisca', 'parejas', { top: true, estilo: 'Estilo tierno' }),
   P('par-cordero', 'Yo, el cordero manso', 'parejas', { top: true, estilo: 'Estilo tierno' }),
@@ -146,5 +144,18 @@ const PRODUCTOS = [
   P('estilo-4', 'Desde la pancita', 'bebes', { precio: '$35.000', img: 'img/estilo-4.webp', grande: 'img/estilo-4.webp', plano: null, nota: 'Para sorprender a papá.' }),
   P('estilo-5', 'El buñuelo más chiquito', 'bebes', { precio: '$35.000', img: 'img/estilo-5.webp', grande: 'img/estilo-5.webp', plano: null, nota: 'El toque colombiano de Astral.' }),
 
+  P('camiseta-decembrina', 'Camiseta decembrina', 'frases', { nuevo: true }),
+  P('natilla-bunuelo-amor', 'Natilla, buñuelo y usted mi amor', 'frases', { nuevo: true }),
+  P('stranger-drinks', 'Stranger Drinks', 'frases', { nuevo: true }),
+  P('bunuelos-everybody', 'Buñuelos Everybody', 'mesa', { nuevo: true }),
+  P('compromiso-natilla', 'Mi único compromiso es con la natilla', 'mesa', { nuevo: true }),
+  P('bunuelo-season', 'Buñuelo Season', 'mesa', { nuevo: true }),
+  P('natilla-season', 'Natilla Season', 'mesa', { nuevo: true }),
+  P('christmas-in-colombia', 'Christmas in Colombia', 'colombia', { nuevo: true }),
+  P('navidad-tierrita-magica', 'Navidad en la tierrita mágica', 'colombia', { nuevo: true }),
+  P('navidad-colombiana', 'Navidad Colombiana', 'colombia', { nuevo: true }),
+  P('en-colombia-huele', 'En Colombia la navidad huele a', 'colombia', { nuevo: true }),
+  P('en-colombia-rosa', 'En Colombia (versión rosa)', 'colombia', { nuevo: true }),
+  P('diciembre-mas-bonito', 'Diciembre se vive más bonito aquí', 'colombia', { nuevo: true }),
   /* ✦ AGREGAR NUEVOS DISEÑOS ARRIBA DE ESTA LÍNEA (los marcados nuevo:true salen primero solos) ✦ */
 ];
